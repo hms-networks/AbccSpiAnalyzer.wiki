@@ -2,7 +2,7 @@
 
 ## Overview
 
-![alt text](overview.gif "Overview of Plugin")
+![alt text](https://github.com/HMSAB/AbccSpiAnalyzer/wiki/overview.gif "Overview of Plugin")
 
 ## Installation
 
