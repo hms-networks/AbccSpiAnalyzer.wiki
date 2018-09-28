@@ -271,21 +271,31 @@ This option can specify an external XML configuration file that contains extra o
    using one of the plugin's supported export options. Any single (visible)
    character is accepted as a delimiter. A tab-delimiter can be specified
    by using "\t" without the quotes. -->
-   <Setting name="export-delimiter">\t</Setting>
+   <Setting name="export-delimiter">,</Setting>
+
+   <!-- "clocking-alert-limit" provides the user with a way restrict how many
+   times a "clocking alert" event will be reported by the plugin. This can be
+   useful in cases were a device's SPI chipselect line may "appear" to toggle
+   at the same time the SPI clock transitions high after receiving the last
+   bit in the SPI transaction. This event results in a "clocking alert"
+   notification. This type of event is more of an informational warning/error
+   event, and as long as the user understands the reason and accept the behavior
+   as acceptable, then they may opt to set this setting to a value >=0.
+   Setting the value to 0 disables the notifcation entirely. While any value
+   above (datatype is S32) zero will set a maximum count for producing the
+   notification in the processed results. An invalid value or value <0 indicates
+   that there is no limit.-->
+   <Setting name="clocking-alert-limit">-1</Setting>
 
 </AdvancedSettings>
 ```
 
-* 4-wire-on-3-channels
-  * __Default state:__ 0 (disabled)
-  * This setting can be set to 1 to allow the plugin to ignore timing and CPOL/CPHA requirements typically required when using the plugin with only 3 channels specified (i.e. SCLK omitted). This can be useful if the user needs to free-up a logic channel to monitor another signal but would otherwise run into timing or CPOL/CPHA errors reported by the plugin.
-    * It may be required for the user to specify the starting point for the analyzer to begin from in order for the plugin to be synchronized to the actual transactions.
-* 3-wire-on-4-channels
-  * __Default state:__ 0 (disabled)
-  * This setting can be set to 1 to allow the plugin to overlay “markers” on the 4th channel (i.e. dummy slave select channel). This channel does not actually function as a slave select and is only used by the analyzer to draw the markers that otherwise would not be displayed in the capture when using 3-wire mode.
-* export-delimiter
-  * __Default state:__ "\t"
-  * This setting provides a user-customizable option for the exported CSV delimiter. Any single (visible) character is accepted as a delimiter. A tab-delimiter can be specified by using "\t" without the quotes.
+| Setting                | Datatype   | Default state | Meaning     |
+|:-----------------------|:----------:|:-------------:|:------------|
+| "4-wire-on-3-channels" | BOOL (0/1) | 0             | Disabled, 3-wire mode will be assumed when omitting the plugin's _ENABLE_ channel |
+| "3-wire-on-4-channels" | BOOL (0/1) | 0             | Disabled, 4-wire mode will be assumed when assigning the plugin's _ENABLE_ channel  |
+| "export-delimiter"     | STRING     | ","           | Comma Delimited CSV-files (quotes are not to be included). Only single-character values are accepted. Delimiter must be a visible character. The exception to these two rules is that the user can specify a tab-delimiter via "\t" without the quotes |
+| "clocking-alert-limit" | SINT32     | -1            | Unlimited |
 
 ---
 
