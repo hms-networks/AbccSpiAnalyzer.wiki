@@ -48,7 +48,7 @@ The ABCC SPI Protocol Analyzer Plugin consists of the following features:
 
 ## Installation
 
-To install this plugin, it is assumed that the user has previously installed the Saleae Logic software using the default installation options. It is also assumed the default installation path is used (where applicable).
+To install this plugin, it is assumed that the user has previously installed the Saleae Logic software using the default installation options. It is also assumed the default installation path is used (where applicable). Copy the corrsponding plugin source to the indicated destination path for the operating system being used as indicated in the table below.
 
 | OS                    | Plugin source                            | Destination Path  |
 |:---------------------:|:-----------------------------------------|:----------------- |
@@ -101,9 +101,9 @@ To determine if the last, most detailed, bubble-text is currently being displaye
   * This entry is meant to be short but readable enough for the user to determine its meaning when sufficiently familiar with the ABCC SPI telegram fields.
   * In the case of an “alert”, the tag will be prefixed by “!ALERT -“.
 * All frames will contain a “value”
-  * This value will obey the “display radix” options that are part of the Logic software.
+  * This value will use an appropriate “display radix” option for a given field. Fields that are naturally numeric values will not be permitted to display as a ”character” value and will restrict to using hex-format when the user sets the ”display radix” option as ASCII from the Logic software.
 * Optionally, frames may contain a descriptive/enumerated bubble-text entry
-  * A user can reasonably determine if there are deeper levels of bubble-text available by the present of parenthesis or square brackets encapsulating the information following the “tag”. A “tag” and the information that follows is always separated by a colon ‘:’.
+  * A user can reasonably determine if there are deeper levels of bubble-text available by the presence of parenthesis or square brackets encapsulating the information following the “tag”. A “tag” and the information that follows is always separated by a colon ‘:’.
 
 ---
 
@@ -157,7 +157,7 @@ Each analyzer plugin is responsible for drawing their own markers onto channels;
 |![](marker_one.png)         | One          | MOSI, MISO          | Used to indicate the sample point fed into the byte acquisition logic. In this case a logic ’1’ was read. |
 |![](marker_zero.png)        | Zero         | MOSI, MISO          | Used to indicate the sample point fed into the byte acquisition logic. In this case a logic ’0’ was read. |
 
-> __Note:__ To help with locating the actual error event, “error markers” (dots, squares, or x’s are placed on the Slave Select signal where the beginning of the bubble-text frame associated with the error event occurred. The current version of Saleae Logic software has some issues with resolving markers that are drawn in close proximity to each other. To work around this issue such markers are relocated to the slave select line to help maximize the likelihood that the marker will be drawn on the screen. Ideally, a future update of the Logic software would remove this limitation. In such an event, these markers may be relocated to reside on the physical channel where the error event was detected.
+> __Note:__ To help with locating the actual error event, “error markers” (dots, squares, or x’s are placed on the Slave Select signal where the beginning of the bubble-text frame associated with the error event occurred. The current version of Saleae Logic software has some issues with resolving markers that are drawn in close proximity to each other. To work around this issue, such markers are relocated to the slave select line to help maximize the likelihood that the marker will be drawn on the screen. Ideally, a future update of the Logic software would remove this limitation. In such an event, these markers may be relocated to reside on the physical channel where the error event was detected.
 
 ---
 
@@ -308,6 +308,8 @@ This plugin supports several options for exporting the captured/processed data. 
   * Analyze jitter characteristics related to the signalling of valid/new input data or receiving new output data.
 * Collect and assemble message data that was sent using SPI fragmentation
 
+![alt text](export_options.png "Export Options")
+
 For instance, a file transfer to/from a File System Interface instance could be captured and easily reassembled into a matching file using the exported capture data for verification purposes.
 
 Below is an example of exporting message data during the startup process of the ABCC SDK.
@@ -340,8 +342,8 @@ To avoid this scenario, try the following:
 * Move the Logic hardware to another USB controller
 * Replace the USB cable with a shorter and/or higher quality cable. Poor signal quality may introduce bit errors across the USB bus and will require retransmission. Such events may fill up the Logic’s buffer which could result in a buffer overrun.
 * Check Saleae Q&A links below for details regarding USB3 host drivers and controllers
-  * Recommended-USB-3-0-host-controller-cards
-  * Latest-USB-3-0-Host-Controller-Drivers
+  * [Recommended-USB-3-0-host-controller-cards](https://support.saleae.com/ordering-and-shipping/faq/recommended-usb-3.0-host-controller-cards)
+  * [Latest-USB-3-0-Host-Controller-Drivers](https://support.saleae.com/logic-software/usb-3.0-host-controller-drivers)
 
 ## System Memory
 
