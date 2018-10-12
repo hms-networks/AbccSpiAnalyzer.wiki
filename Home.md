@@ -23,7 +23,7 @@ The ABCC SPI Protocol Analyzer Plugin consists of the following features:
     * Retransmissions (partial support)
     * Buffer full (warning event)
   * New messages (response, command, error response) with support for indication of SPI fragmentation protocol.
-* Analyzer export options (uses CSV format with ’\t’ delimiter by default)
+* Analyzer export options (uses CSV format with ’,’ delimiter by default)
   * Export of:
     * All frame data
     * All message data
