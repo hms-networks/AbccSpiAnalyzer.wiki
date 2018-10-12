@@ -76,7 +76,7 @@ Select the corresponding channels that are associated with the physical MOSI, MI
 
 > __IMPORTANT NOTE:__ When using the plugin in “3-wire” mode there are minimum “idle gap” and maximum “clock idle high” timing requirements (>10us and <5us respectively). Also, the ABCC’s 3-wire SPI mode only supports “clock idle high” configuration and is enforced in the analyzer logic in such a configuration. See discussion on “Advanced Settings” for details on how to analyze 4-wire without monitoring the enable signal.
 
-![alt text](https://github.com/HMSAB/AbccSpiAnalyzer/wiki/overview.gif "Overview of Plugin")
+![alt text](overview.gif "Overview of Plugin")
 
 ---
 
