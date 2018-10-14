@@ -1,0 +1,16 @@
+# Table of Contents
+
+1. [Feature List](#feature-list)
+2. [System Requirements](#system-requirements)
+3. [Installation](#installation)
+4. [Plugin Overview](#plugin-overview)
+   * [Running the Analyzer](#running-the-analyzer)
+   * [Framing (Bubble-Text)](#framing-(bubble-text))
+   * [Tag Descriptions](#tag-descriptions)
+   * [Markers](#markers)
+   * [Analyzer Settings Window](#analyzer-settings-window)
+   * [Export Options](#export-options)
+5. [Measurement](#measurement)
+6. [Troubleshooting](#troubleshooting)
+   * [USB Ports](#usb-ports)
+   * [System Memory](#system-memory)
