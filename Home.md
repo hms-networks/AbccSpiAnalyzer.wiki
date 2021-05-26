@@ -58,7 +58,10 @@ The ABCC SPI Protocol Analyzer Plugin consists of the following features:
 
 ## Installation
 
-To install this plugin, it is assumed that the user has previously installed the Saleae Logic software using the default installation options. It is also assumed the default installation path is used (where applicable). Copy the corresponding plugin source to the indicated destination path for the operating system being used as indicated in the table below.
+To install this plugin, it is assumed that the user has previously installed the Saleae Logic
+software using the default installation options. It is also assumed the default installation path is
+used (where applicable). Copy the corresponding plugin source to the indicated destination path for
+the operating system being used as indicated in the table below.
 
 | OS                    | Plugin source                            | Destination Path  |
 |:---------------------:|:-----------------------------------------|:----------------- |
@@ -74,17 +77,26 @@ To install this plugin, it is assumed that the user has previously installed the
 
 ### Running the Analyzer
 
-If properly installed, the analyzer will appear in the “Analyzers” sub-window’s “add” option (+) as shown in the figure below.
+If properly installed, the analyzer will appear in the “Analyzers” sub-window’s “add” option (+) as
+shown in the figure below.
 
 ![Adding the analyzer][img_add_analyzer]
 
-After the analyzer has been selected, the settings window will be displayed as shown in the figure below. The default indexing options provide the most basic and, perhaps, most commonly used options, but can be changed according to your needs.
+After the analyzer has been selected, the settings window will be displayed as shown in the figure
+below. The default indexing options provide the most basic and, perhaps, most commonly used options,
+but can be changed according to your needs.
 
 ![Plugin settings][img_settings]
 
-Select the corresponding channels that are associated with the physical MOSI, MISO, Clock (SCLK), and Enable (CS/SS) lines to the ABCC. The enable channel is optional and will function in 3-wire mode if set to ‘None’.
+Select the corresponding channels that are associated with the physical MOSI, MISO, Clock (SCLK),
+and Enable (CS/SS) lines to the ABCC. The enable channel is optional and will function in 3-wire
+mode if set to ‘None’.
 
-> __IMPORTANT NOTE:__ When using the plugin in “3-wire” mode there are minimum “idle gap” and maximum “clock idle high” timing requirements (>10us and <5us respectively). Also, the ABCC’s 3-wire SPI mode only supports “clock idle high” configuration and is enforced in the analyzer logic in such a configuration. See discussion on “Advanced Settings” for details on how to analyze 4-wire without monitoring the enable signal.
+> __IMPORTANT NOTE:__ When using the plugin in “3-wire” mode there are minimum “idle gap” and
+maximum “clock idle high” timing requirements (>10us and <5us respectively). Also, the ABCC’s 3-wire
+SPI mode only supports “clock idle high” configuration and is enforced in the analyzer logic in such
+a configuration. See discussion on “Advanced Settings” for details on how to analyze 4-wire without
+monitoring the enable signal.
 
 ![Plugin overview][mov_overview]
 
@@ -92,28 +104,45 @@ Select the corresponding channels that are associated with the physical MOSI, MI
 
 ### Framing (Bubble-Text)
 
-Each of the bubble-text frames (a term used by the Saleae Logic SDK that refers to the blue bars seen in the software) correspond to fields within an ABCC SPI packet. When applicable, these fields are processed and converted into human readable enumerations of the flags and values that make up the underlying ABCC communication. For instance, the bubble text frame shown in the figure below shows “ANB_STS: (PROCESS_ACTIVE | SUP)”. This indicates that the ABCC is in the process active state and is being supervised.
+Each of the bubble-text frames (a term used by the Saleae Logic SDK that refers to the blue bars
+seen in the software) correspond to fields within an ABCC SPI packet. When applicable, these fields
+are processed and converted into human readable enumerations of the flags and values that make up
+the underlying ABCC communication. For instance, the bubble text frame shown in the figure below
+shows “ANB_STS: (PROCESS_ACTIVE | SUP)”. This indicates that the ABCC is in the process active state
+and is being supervised.
 
 ---
 
 #### Multi-Layer Bubble Text
 
-The figure below illustrates the multi-layered bubble text that the plugin supports. This example shows how the SPI Control field looks when zoomed out, and how it may look when sufficiently zoomed-in, revealing more verbose information about the state of the field. Additionally, when sufficiently zoomed-in, the logic signal will be drawn with ‘0’ and ‘1’ indicators over the exact sample point in the corresponding channel which reflect the state of the signal during that sample period.
+The figure below illustrates the multi-layered bubble text that the plugin supports. This example
+shows how the SPI Control field looks when zoomed out, and how it may look when sufficiently
+zoomed-in, revealing more verbose information about the state of the field. Additionally, when
+sufficiently zoomed-in, the logic signal will be drawn with ‘0’ and ‘1’ indicators over the exact
+sample point in the corresponding channel which reflect the state of the signal during that sample
+period.
 
 ![Multi-layered bubble text][img_bubble_text]
 
-To determine if the last, most detailed, bubble-text is currently being displayed the user can make the following observations:
+To determine if the last, most detailed, bubble-text is currently being displayed the user can make
+the following observations:
 
 * All frames will contain a single-character bubble-text entry
   * This character will either be the first character of the “tag” or an “alert” represented by ‘!’.
   * The currently used tag names are defined in the following section.
 * All frames will contain a “tag” bubble-text entry
-  * This entry is meant to be short but readable enough for the user to determine its meaning when sufficiently familiar with the ABCC SPI telegram fields.
+  * This entry is meant to be short but readable enough for the user to determine its meaning when
+    sufficiently familiar with the ABCC SPI telegram fields.
   * In the case of an “alert”, the tag will be prefixed by “!ALERT -“.
 * All frames will contain a “value”
-  * This value will use an appropriate “display radix” option for a given field. Fields that are naturally numeric values will not be permitted to display as a ”character” value and will restrict to using hex-format when the user sets the ”display radix” option as ASCII from the Logic software.
+  * This value will use an appropriate “display radix” option for a given field. Fields that are
+    naturally numeric values will not be permitted to display as a ”character” value and will
+    restrict to using hex-format when the user sets the ”display radix” option as ASCII from the
+    Logic software.
 * Optionally, frames may contain a descriptive/enumerated bubble-text entry
-  * A user can reasonably determine if there are deeper levels of bubble-text available by the presence of parenthesis or square brackets encapsulating the information following the “tag”. A “tag” and the information that follows is always separated by a colon ‘:’.
+  * A user can reasonably determine if there are deeper levels of bubble-text available by the
+    presence of parenthesis or square brackets encapsulating the information following the “tag”.
+    A “tag” and the information that follows is always separated by a colon ‘:’.
 
 ---
 
@@ -156,7 +185,10 @@ To determine if the last, most detailed, bubble-text is currently being displaye
 
 ### Markers
 
-Each analyzer plugin is responsible for drawing their own markers onto channels; this is an optional feature of a plugin which can be used in a variety of ways to provide higher-level/at-a-glance understanding of a capture or finely detailed indication of events. This plugin uses markers in both ways; the usage of each marker will be described below.
+Each analyzer plugin is responsible for drawing their own markers onto channels; this is an optional
+feature of a plugin which can be used in a variety of ways to provide higher-level/at-a-glance
+understanding of a capture or finely detailed indication of events. This plugin uses markers in both
+ways; the usage of each marker will be described below.
 
 | Marker                                  | SDK Name     | Applicable Channels | Usage |
 |:---------------------------------------:|:------------:|:-------------------:|:----- |
@@ -172,7 +204,14 @@ Each analyzer plugin is responsible for drawing their own markers onto channels;
 |![one marker][img_one]                   | One          | MOSI, MISO          | Used to indicate the sample point fed into the byte acquisition logic. In this case a logic ’1’ was read. |
 |![zero marker][img_zero]                 | Zero         | MOSI, MISO          | Used to indicate the sample point fed into the byte acquisition logic. In this case a logic ’0’ was read. |
 
-> __Note:__ To help with locating the actual error event, “error markers” (dots, squares, or x’s are placed on the Slave Select signal where the beginning of the bubble-text frame associated with the error event occurred. The current version of Saleae Logic software has some issues with resolving markers that are drawn in close proximity to each other. To work around this issue, such markers are relocated to the slave select line to help maximize the likelihood that the marker will be drawn on the screen. Ideally, a future update of the Logic software would remove this limitation. In such an event, these markers may be relocated to reside on the physical channel where the error event was detected.
+> __Note:__ To help with locating the actual error event, “error markers” (dots, squares, or x’s are
+placed on the Slave Select signal where the beginning of the bubble-text frame associated with the
+error event occurred. The current version of Saleae Logic software has some issues with resolving
+markers that are drawn in close proximity to each other. To work around this issue, such markers are
+relocated to the slave select line to help maximize the likelihood that the marker will be drawn on
+the screen. Ideally, a future update of the Logic software would remove this limitation. In such an
+event, these markers may be relocated to reside on the physical channel where the error event was
+detected.
 
 ---
 
@@ -184,14 +223,19 @@ The figure below shows the default state of the analyzer settings.
 
 #### Network Type
 
-This option allows the plugin to have an awareness of the network type which makes it possible to report network specific details. For example, this feature is used to provide the instance name of each instance in the Network Configuration object. The default state of this option is “Unspecified”.
+This option allows the plugin to have an awareness of the network type which makes it possible to
+report network specific details. For example, this feature is used to provide the instance name of
+each instance in the Network Configuration object. The default state of this option is “Unspecified”.
 
 #### Index - Errors
 
-When enabled, this option will index each “error” event. The default state of this option is “enabled”. To make searching for issues as easy as possible, all error events are prefixed with a “!”. An error is classified as any of the following:
+When enabled, this option will index each “error” event. The default state of this option is
+“enabled”. To make searching for issues as easy as possible, all error events are prefixed with “!”.
+An error is classified as any of the following:
 
 * Protocol Fragmentation
-  * Not to be confused with ABCC SPI fragmentation protocol. This error is indicated when Slave-Select de-asserts before a complete ABCC transaction completes.
+  * Not to be confused with ABCC SPI fragmentation protocol. This error is indicated when
+    Slave-Select de-asserts before a complete ABCC transaction completes.
 * SPI Clocking Errors
 * Error Response Messages
 * Application Status is in an “error state”
@@ -199,19 +243,26 @@ When enabled, this option will index each “error” event. The default state o
 
 #### Index – Network Timestamp
 
-When enabled, this option will index each “network timestamp” received from the MISO ABCC message. The default state of this option is “disabled”.
+When enabled, this option will index each “network timestamp” received from the MISO ABCC message.
+The default state of this option is “disabled”.
 
 #### Index - Anybus Status
 
-When enabled, this option will index each “Anybus status event” received from the MISO ABCC message. The default state of this option is “disabled”. Even when disabled, if error indexing is enabled, any Anybus state related to an error/exception will be indexed.
+When enabled, this option will index each “Anybus status event” received from the MISO ABCC message.
+The default state of this option is “disabled”. Even when disabled, if error indexing is enabled,
+any Anybus state related to an error/exception will be indexed.
 
 #### Index - Application Status
 
-When enabled, this option will index each “Application status event” received from the MISO ABCC message. The default state of this option is “disabled”. Even when disabled, if error indexing is enabled, any application state related to an error/exception will be indexed.
+When enabled, this option will index each “Application status event” received from the MISO ABCC
+message. The default state of this option is “disabled”. Even when disabled, if error indexing is
+enabled, any application state related to an error/exception will be indexed.
 
 #### Index - Message
 
-When enabled, this option will index each “New message” in the “Decoded Protocols” sub-window. Retransmissions, commands, and (error) responses all fall into this category. This setting can be set to “compact”, “verbose”, or “disabled”. The default state of this option is “verbose”.
+When enabled, this option will index each “New message” in the “Decoded Protocols” sub-window.
+Retransmissions, commands, and (error) responses all fall into this category. This setting can be
+set to “compact”, “verbose”, or “disabled”. The default state of this option is “verbose”.
 
 ##### Verbose
 
@@ -243,19 +294,23 @@ When enabled, this option will index each “New message” in the “Decoded Pr
 
 #### Message Data Priority
 
-This option allows the user to prioritize either the “tag” or the “data” for each message data bubble-text entry.
+This option allows the user to prioritize either the “tag” or the “data” for each message data
+bubble-text entry.
 
 * “Prioritize Tag”
-  * Use this option when only interested in knowing where the message data begins and ends within the telegram.
+  * Use this option when only interested in knowing where the message data begins and ends within
+    the telegram.
 * “Prioritize Data”
   * Use this option when interested in seeing each adjacent message data byte.
 
 #### Process Data Priority
 
-This option allows the user to prioritize either the “tag” or the “data” for each process data bubble-text entry.
+This option allows the user to prioritize either the “tag” or the “data” for each process data
+bubble-text entry.
 
 * “Prioritize Tag”
-  * Use this option when only interested in knowing where the process data begins and ends within the telegram.
+  * Use this option when only interested in knowing where the process data begins and ends within
+    the telegram.
 * “Prioritize Data”
   * Use this option when interested in seeing each adjacent message data byte.
 
@@ -414,26 +469,38 @@ the default value.
 
 ### Export Options
 
-This plugin supports several options for exporting the captured/processed data. With minimal effort these options make it possible to:
+This plugin supports several options for exporting the captured/processed data. With minimal effort
+these options make it possible to:
 
 * Generate process data graphs
   * For instance, the trend of an analog input/output signal could be plotted versus the network time.
-  * Analyze jitter characteristics related to the signalling of valid/new input data or receiving new output data.
+  * Analyze jitter characteristics related to the signalling of valid/new input data or receiving
+    new output data.
 * Collect and assemble message data that was sent using SPI fragmentation
 
 ![Export options][img_export]
 
 #### Export All Frame Data
 
-This option will individually export each bubble-text/frame as its own line in a CSV file. This option may be useful to perform additional postprocessing of results in cases where the other two export options may omit desired information.
+This option will individually export each bubble-text/frame as its own line in a CSV file. This
+option may be useful to perform additional postprocessing of results in cases where the other two
+export options may omit desired information.
 
 #### Export Process Data
 
-This option will export information that is most relevant when considering the SPI process data field. Only SPI packets containing new or valid process data, as indicated by the control/status bytes, will be exported.
+This option will export information that is most relevant when considering the SPI process data
+field. Only SPI packets containing new or valid process data, as indicated by the control/status
+bytes, will be exported.
 
 #### Export Message Data
 
-This option will export information that is most relevant when considering the SPI message data field. Only SPI packets containing a message, as indicated by the control/status bytes, will be exported. This option is the ideal choice when the user wants to view a series of object messaging transactions exchanged between the host and module. For instance, a file transfer to/from a File System Interface instance could be captured and easily reassembled into a matching file using the exported capture data for verification purposes. Below is an example of exporting message data during the startup process of the ABCC SDK.
+This option will export information that is most relevant when considering the SPI message data
+field. Only SPI packets containing a message, as indicated by the control/status bytes, will be
+exported. This option is the ideal choice when the user wants to view a series of object messaging
+transactions exchanged between the host and module. For instance, a file transfer to/from a File
+System Interface instance could be captured and easily reassembled into a matching file using the
+exported capture data for verification purposes. Below is an example of exporting message data
+during the startup process of the ABCC SDK.
 
 ![Exported message data][img_export_msgs]
 
@@ -441,7 +508,14 @@ This option will export information that is most relevant when considering the S
 
 ## Measurement
 
-The current generation of Saleae Logic hardware adds analog input functionality and can perform basic analog measurements. This helps in spot-checking signal quality when troubleshooting a new hardware design. When using this functionality, keep in mind that the analyzer has anti-aliasing filters which will smooth out the signal and remove out-of-band high frequency content. Sampling around 10x the signal’s frequency is recommended if any precise measurements are required. For more serious analog measurement, a traditional oscilloscope is recommended; however having digitally decoded SPI communication along side of time-correlated analog waveforms can be invaluable when debugging certain signal quality issues.
+The current generation of Saleae Logic hardware adds analog input functionality and can perform
+basic analog measurements. This helps in spot-checking signal quality when troubleshooting a new
+hardware design. When using this functionality, keep in mind that the analyzer has anti-aliasing
+filters which will smooth out the signal and remove out-of-band high frequency content. Sampling
+around 10x the signal’s frequency is recommended if any precise measurements are required. For more
+serious analog measurement, a traditional oscilloscope is recommended; however having digitally
+decoded SPI communication along side of time-correlated analog waveforms can be invaluable when
+debugging certain signal quality issues.
 
 ![Measurement of SPI signalling][img_measurement]
 
@@ -461,14 +535,20 @@ To avoid this scenario, try the following:
 * Remove/disable unnecessary channels from capture
 * Remove unnecessary USB peripherals from the USB controller that the Logic is connected to.
 * Move the Logic hardware to another USB controller
-* Replace the USB cable with a shorter and/or higher quality cable. Poor signal quality may introduce bit errors across the USB bus and will require retransmission. Such events may fill up the Logic’s buffer which could result in a buffer overrun.
+* Replace the USB cable with a shorter and/or higher quality cable. Poor signal quality may
+  introduce bit errors across the USB bus and will require retransmission. Such events may fill up
+  the Logic’s buffer which could result in a buffer overrun.
 * Check Saleae Q&A links below for details regarding USB3 host drivers and controllers
   * [Recommended-USB-3-0-host-controller-cards][link_usb_host]
   * [Latest-USB-3-0-Host-Controller-Drivers][link_usb_drivers]
 
 ## System Memory
 
-For the logic to maintain high sampling rates and large capture sizes, the Logic offloads samples into system memory. This means the Logic software increases in RAM utilization with higher sample rates and larger capture sizes. With the current version of the Logic software, the handling of an “out-of-memory” event is less than graceful. When the Logic software runs out of memory, it will simply cash and all unsaved settings or captures will be lost.
+For the logic to maintain high sampling rates and large capture sizes, the Logic offloads samples
+into system memory. This means the Logic software increases in RAM utilization with higher sample
+rates and larger capture sizes. With the current version of the Logic software, the handling of an
+“out-of-memory” event is less than graceful. When the Logic software runs out of memory, it will
+simply cash and all unsaved settings or captures will be lost.
 
 To avoid this scenario, try one or more of the following:
 
@@ -476,10 +556,14 @@ To avoid this scenario, try one or more of the following:
 * Reduce sample rate
 * Remove/disable unnecessary channels from capture
 * Save/Close other capture tabs
-* Close down unnecessary applications that are consuming system memory (see operating system’s task manager for details on utilizations)
+* Close down unnecessary applications that are consuming system memory (see operating system’s task
+  manager for details on utilizations)
 * Upgrade system memory
 
-> As a rough estimate, 3 seconds of 4-channel capture data at 50MSamples/second with a host using 10Mbps SPI (4-wire) and approximately 3000 SPI packets per second that is fully processed through the plugin could consume around 1.2GB of RAM. The more logic transitions there are the more memory will be utilized due to the way the analyzer compresses logic data.
+> As a rough estimate, 3 seconds of 4-channel capture data at 50MSamples/second with a host using
+10Mbps SPI (4-wire) and approximately 3000 SPI packets per second that is fully processed through
+the plugin could consume around 1.2GB of RAM. The more logic transitions there are the more memory
+will be utilized due to the way the analyzer compresses logic data.
 
 [img_start]: marker_start.png "Start"
 [img_stop]: marker_stop.png "Stop"
