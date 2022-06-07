@@ -51,7 +51,13 @@ The ABCC SPI Protocol Analyzer Plugin consists of the following features:
   *	NOTE: At this time, Saleae Logic V2 is not supported.
 * Saleae Logic analyzer (hardware)
 * Operating system
-  * Microsoft Windows 7 or newer
+  * Windows 7 through Windows 10
+    * NOTE: At this time Window 11 has compatibility issues with version 1.2.29.
+      Version 1.2.40 resolves this compatibility issue but Saleae dropped
+      support for the decoded protocols subwindow for this version. An
+      alternative solution for using 1.2.29 on Windows 11 would be to use `WSLg`
+      and attach the Saleae Logic interface via `usbpid.exe`.
+      See [How-To: Connect USB devices](https://docs.microsoft.com/en-us/windows/wsl/connect-usb).
   * Apple OS X 10.7 Lion+ (or macOS)
   * Ubuntu 12.04.2+
 * Precompiled ABCC SPI Analyzer plugin
